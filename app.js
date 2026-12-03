@@ -22,8 +22,36 @@ function mostrarPosicion(latitude, longitude) {
   } else {
     marcador = L.marker([latitude, longitude]).addTo(mapa).bindPopup('Ubicación actual').openPopup();
   }
-  mapa.setView([latitude, longitude], 16);
+  if (destino) {
+    mapa.fitBounds(L.latLngBounds([latitude, longitude], destino.getLatLng()), { padding: [40, 40], maxZoom: 17 });
+  } else {
+    mapa.setView([latitude, longitude], 16);
+  }
 }
+
+// Marcador rojo del destino (se muestra junto al de mi ubicación)
+let destino = null;
+let areaDestino = null;
+function mostrarDestino() {
+  const lat = parseFloat($('dest-lat').value);
+  const lng = parseFloat($('dest-lng').value);
+  if (isNaN(lat) || isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+  if (destino) {
+    destino.setLatLng([lat, lng]);
+    areaDestino.setLatLng([lat, lng]);
+  } else {
+    destino = L.circleMarker([lat, lng], { radius: 9, color: '#b00020', fillColor: '#e53935', fillOpacity: 0.9 })
+      .addTo(mapa).bindPopup('Destino');
+    areaDestino = L.circle([lat, lng], { radius: RADIO_LLEGADA_M, color: '#b00020', weight: 1, fillOpacity: 0.1 }).addTo(mapa);
+  }
+  if (marcador) {
+    mapa.fitBounds(L.latLngBounds(marcador.getLatLng(), [lat, lng]), { padding: [40, 40], maxZoom: 17 });
+  } else {
+    mapa.setView([lat, lng], 16);
+  }
+}
+$('dest-lat').addEventListener('change', mostrarDestino);
+$('dest-lng').addEventListener('change', mostrarDestino);
 
 // Corrige el tamaño del mapa al girar el teléfono o cambiar la ventana
 window.addEventListener('resize', () => mapa.invalidateSize());
@@ -74,6 +102,7 @@ $('btn-destino').addEventListener('click', () => {
     $('dest-lat').value = pos.coords.latitude;
     $('dest-lng').value = pos.coords.longitude;
     $('llegada').hidden = true;
+    mostrarDestino();
   }, manejarError, OPCIONES);
 });
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'geopwa-v6';
+const CACHE_NAME = 'geopwa-v7';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
