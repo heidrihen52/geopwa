@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, sans-serif; margin: 0; max-width: 700px; margin-inline: auto;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+h1 { color: #E8770F; margin: 0 0 12px; font-size: 1.5rem; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+button, input { font-size: 16px; padding: 10px 14px; border-radius: 6px; }
+button { width: 100%; margin: 4px 0; cursor: pointer; border: 1px solid #E8770F; background: #E8770F; color: #fff; }
+input { width: 100%; margin: 4px 0; border: 1px solid #aaa; }
+section { margin-top: 16px; }
+#mapa { height: 50vh; min-height: 260px; margin-top: 12px; border: 1px solid #ccc; }
+.error { color: #b91c1c; }
+#coordenadas { word-break: break-all; }
+@media (min-width: 600px) {
+  button { width: auto; margin-right: 6px; }
+}

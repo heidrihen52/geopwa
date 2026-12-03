@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#E8770F" />
+    <title>Geo PWA </title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="GeoPWA" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Geo PWA </h1>
+
+    <button id="btn-ubicar">Obtener Ubicación</button>
+    <p id="permiso"></p>
+    <p id="coordenadas">Esperando coordenadas...</p>
+    <p id="error" class="error"></p>
+
+    <section>
+      <h2>Watch Position</h2>
+      <input id="dest-lat" placeholder="Latitud destino" />
+      <input id="dest-lng" placeholder="Longitud destino" />
+      <button id="btn-destino">Usar mi ubicación como destino</button>
+      <br />
+      <button id="btn-seguir">Iniciar seguimiento</button>
+      <p id="llegada" hidden>
+        ¡Llegaste al destino! <button id="btn-vibrar">Vibrar</button>
+      </p>
+    </section>
+
+    <div id="mapa"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
