@@ -1,4 +1,4 @@
-const CACHE_NAME = 'geopwa-v5';
+const CACHE_NAME = 'geopwa-v6';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -28,6 +28,8 @@ async function sinRedireccion(res) {
 // Network first (las actualizaciones llegan); la caché es respaldo sin conexión.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // Mapa (OpenStreetMap) y Leaflet (CDN) son de otro origen: los maneja el navegador directamente
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then(async (res) => {
